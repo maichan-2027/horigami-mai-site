@@ -171,3 +171,16 @@ main > .band.section:nth-child(even) {
 .prose a[href*="facebook.com"] {
   background: #1877f2 !important;
 }
+/* プロフィール：趣味・特技リンクをボタン風に */
+.prose a[href="/pages/hobbies"] {
+  display: block !important;
+  width: fit-content;
+  margin: 24px auto !important;
+  padding: 0.55em 1.5em !important;
+  border-radius: 999px !important;
+  background: #1d3a6e !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  text-align: center;
+}
