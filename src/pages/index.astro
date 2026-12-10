@@ -66,7 +66,7 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 		<div class="frame home-intro">
 			<div>
 				<p class="eyebrow">公式サイト</p>
-				<h1 class="intro__title">{siteTitle}</h1>
+				<h1 class="intro__title">{siteTitle.split(/[\s　]+/).map((part, i) => (<>{i > 0 && <br class="intro__title-break" />}{part}</>))}</h1>
 				{siteTagline && <p class="intro__subtitle">{siteTagline}</p>}
 			</div>
 			<div class="home-intro__side">
@@ -210,6 +210,17 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 	}
 	.home-intro__logo {
 		width: min(180px, 55vw);
+	}
+}
+.intro__title {
+	word-break: keep-all;
+}
+.intro__subtitle {
+	text-wrap: balance;
+}
+@media (max-width: 720px) {
+	:global(.intro__title-break) {
+		display: none;
 	}
 }
 </style>
