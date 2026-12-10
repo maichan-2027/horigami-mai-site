@@ -69,6 +69,8 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 				<h1 class="intro__title">{siteTitle}</h1>
 				{siteTagline && <p class="intro__subtitle">{siteTagline}</p>}
 			</div>
+			<div class="home-intro__side">
+				<img class="home-intro__logo" src="https://horigami-mai.com/_emdash/api/media/file/01M9G095B576906R6W5QVJYY0F.01M9G095JF84D8EJ4KWBST7CDZ.jpg" alt="国民民主党" width="790" height="398" />
 			<a
 				href="/rss.xml"
 				type="application/rss+xml"
@@ -89,6 +91,7 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 				</svg>
 				新着情報（RSS）
 			</a>
+			</div>
 		</div>
 	</header>
 
@@ -191,4 +194,22 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 			margin-block-end: 0;
 		}
 	}
+.home-intro__side {
+	display: grid;
+	justify-items: end;
+	gap: 1rem;
+}
+.home-intro__logo {
+	width: min(220px, 60vw);
+	height: auto;
+	border-radius: 10px;
+}
+@media (max-width: 720px) {
+	.home-intro__side {
+		justify-items: start;
+	}
+	.home-intro__logo {
+		width: min(180px, 55vw);
+	}
+}
 </style>
