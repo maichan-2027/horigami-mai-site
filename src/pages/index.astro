@@ -67,7 +67,7 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 			<div>
 				<p class="eyebrow">公式サイト</p>
 				<h1 class="intro__title">{siteTitle.split(/[\s　]+/).map((part, i) => (<>{i > 0 && <br class="intro__title-break" />}{part}</>))}</h1>
-				{siteTagline && <p class="intro__subtitle">{siteTagline}</p>}
+				{siteTagline && <p class="intro__subtitle">{siteTagline.split("神戸").map((part, i) => (<>{i > 0 && <><br class="intro__subtitle-break" />神戸</>}{part}</>))}</p>}
 			</div>
 			<div class="home-intro__side">
 				<img class="home-intro__logo" src="https://horigami-mai.com/_emdash/api/media/file/01M9G095B576906R6W5QVJYY0F.01M9G095JF84D8EJ4KWBST7CDZ.jpg" alt="国民民主党" width="790" height="398" />
@@ -220,6 +220,11 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 }
 @media (max-width: 720px) {
 	:global(.intro__title-break) {
+		display: none;
+	}
+}
+@media (max-width: 720px) {
+	:global(.intro__subtitle-break) {
 		display: none;
 	}
 }
