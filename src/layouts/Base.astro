@@ -116,6 +116,14 @@ const year = new Date().getFullYear();
 		<Font cssVariable="--font-mono" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
+		<!-- Google tag (gtag.js) - Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-HWLM10JTH8"></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-HWLM10JTH8');
+		</script>
 		<link
 			rel="alternate"
 			type="application/rss+xml"
@@ -1491,6 +1499,17 @@ const year = new Date().getFullYear();
 				if (!searchInput || searchInput.getClientRects().length === 0) return;
 				e.preventDefault();
 				searchInput.focus();
+			});
+		</script>
+		<script is:inline>
+			// プロフィール動画の再生をGA4へ送る（動画はiframeの中にあるため postMessage で受け取る）
+			window.addEventListener('message', function (event) {
+				if (!event.data || event.data.type !== 'emdash-video-play') return;
+				if (typeof gtag !== 'function') return;
+				gtag('event', 'video_play', {
+					video_name: event.data.video || 'profile-video',
+					page_path: location.pathname
+				});
 			});
 		</script>
 		<EmDashBodyEnd page={pageCtx} />
