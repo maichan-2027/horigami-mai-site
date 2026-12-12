@@ -68,6 +68,8 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 				<p class="eyebrow">公式サイト</p>
 				<h1 class="intro__title">{siteTitle.split(/[\s　]+/).map((part, i) => (<>{i > 0 && <br class="intro__title-break" />}{part}</>))}</h1>
 				{siteTagline && <p class="intro__subtitle">{siteTagline.split("神戸").map((part, i) => (<>{i > 0 && <><br class="intro__subtitle-break" />神戸</>}{part}</>))}</p>}
+			<p class="home-intro__role">国民民主党 神戸市西区 政策委員</p>
+<img class="home-intro__photo" src="https://horigami-mai.com/_emdash/api/media/file/01M7FJEYT433T7WQJPPHN6MY63.01M7FJEZ08HM3MDGZMW16SN13S.jpg" alt="堀上舞" />
 			</div>
 			<div class="home-intro__side">
 				<img class="home-intro__logo" src="https://horigami-mai.com/_emdash/api/media/file/01M9G095B576906R6W5QVJYY0F.01M9G095JF84D8EJ4KWBST7CDZ.jpg" alt="国民民主党" width="790" height="398" />
@@ -179,6 +181,8 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 		gap: var(--spacing-6) var(--spacing-8);
 	}
 
+	.home-intro__role { margin-top: 0.75rem; font-weight: 700; }
+	.home-intro__photo { display: block; width: min(220px, 70vw); height: auto; margin-top: 1.25rem; border-radius: 16px; }
 	/* Lifts the pill from the line box's bottom onto the last line's baseline */
 	.home-intro__rss {
 		margin-block-end: var(--spacing-2);
