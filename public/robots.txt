@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /_emdash/api/media/
+
+# Disallow admin and API routes
+Disallow: /_emdash/
+
+Sitemap: https://horigami-mai.com/sitemap.xml
+
+
+
+
