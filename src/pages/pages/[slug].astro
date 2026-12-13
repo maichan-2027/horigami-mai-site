@@ -24,6 +24,13 @@ if (!page) {
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const descriptions: Record<string, string> = {
+	about: "国民民主党 神戸市西区 政策委員、堀上舞のプロフィールとごあいさつ。西区から考える神戸の未来！",
+	policy: "西区から考える神戸の未来。防災・減災、ケアラー支援、こども・子育て支援など、政策・考え（第1弾）をご紹介します。",
+	hobbies: "趣味の書道。活動場所を筆で書いた手書きボードなどをご紹介します。",
+	contact: "ご意見・ご相談はこちらから。ほりがみまい後援会の連絡先とSNSをご案内します。",
+	kouenkai: "ほりがみまい後援会への入会のご案内。入会をご希望の方はフォームからお申し込みください。",
+};
 const seo = getSeoMeta(page, {
 	siteTitle,
 	siteUrl: Astro.url.origin,
@@ -35,7 +42,7 @@ defaultOgImage: "https://horigami-mai.com/_emdash/api/media/file/01M91ZHCN9YJYDT
 <Base
 	title={seo.title}
 	pageTitle={seo.ogTitle}
-	description={seo.description}
+	description={descriptions[slug] ?? seo.description}
     image={seo.ogImage}
 	canonical={seo.canonical}
 	robots={seo.robots}
