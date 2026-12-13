@@ -184,3 +184,16 @@ main > .band.section:nth-child(even) {
   text-decoration: none !important;
   text-align: center;
 }
+
+.prose a[href="/pages/about#video-guide"] {
+	display: block;
+	background: #F8BC00;
+	color: #1d3a6e;
+	font-weight: 700;
+	text-align: center;
+	padding: 0.6em 1em;
+	border-radius: 10px;
+	text-decoration: none;
+}
+
+
