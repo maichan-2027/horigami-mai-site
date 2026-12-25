@@ -197,3 +197,5 @@ main > .band.section:nth-child(even) {
 }
 
 
+/* 動画がある記事では、記事ページの大きい代表写真を表示しない（一覧の写真は残る） */
+.post:has(video) .post-hero { display: none; }
