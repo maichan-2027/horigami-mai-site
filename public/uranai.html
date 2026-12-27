@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本日の占い</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:linear-gradient(180deg,#fff8e1,#fff);color:#1d3a6e;text-align:center;padding:20px 14px 28px}
+  h2{margin:0 0 4px;font-size:1.5rem}
+  .sub{margin:0 0 16px;color:#555;font-size:.92rem}
+  .choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  button{font:inherit;cursor:pointer;border:2px solid #1d3a6e;background:#fff;color:#1d3a6e;border-radius:999px;padding:10px 18px;font-weight:700}
+  button:hover,button:focus-visible{background:#F8BC00}
+  .sound{margin-top:14px;font-size:.85rem;padding:6px 14px}
+  .stage{margin:22px auto 0;max-width:560px;min-height:120px}
+  .fortune{font-size:4.2rem;font-weight:900;line-height:1.15;color:#b8860b;text-shadow:0 2px 0 #ffe9a8}
+  .fortune.bad{color:#4a4a72;text-shadow:none}
+  .line{font-size:1.05rem;margin:10px 8px 0;line-height:1.7}
+  .cards{display:flex;gap:14px;justify-content:center}
+  .card{width:92px;height:138px;border:2px solid #1d3a6e;border-radius:12px;background:repeating-linear-gradient(45deg,#1d3a6e 0 10px,#2c5296 10px 20px);color:#fff;font-size:2rem;display:flex;align-items:center;justify-content:center;transition:transform .5s}
+  .card.open{background:#fff;color:#c0392b;transform:rotateY(360deg)}
+  .kanji{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:3.4rem;line-height:1.2;margin-top:14px;position:relative;display:inline-block}
+  .seal{display:inline-block;background:#c0392b;color:#fff;font-size:.8rem;border-radius:4px;padding:2px 5px;margin-left:8px;vertical-align:super}
+  .reading{margin-top:6px;color:#333}
+  .status{min-height:1.5em;color:#8a6d00;font-weight:700}
+  svg{max-width:340px;width:90%}
+  .abc{font-size:1.4rem;font-weight:900}
+  .again{margin-top:18px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h2>本日の占い</h2>
+<p class="sub">好きな占いを選んでください。音楽と一緒に結果が出ます。</p>
+<div class="choices">
+  <button type="button" data-mode="trump">トランプ占い</button>
+  <button type="button" data-mode="amida">あみだくじ</button>
+  <button type="button" data-mode="ichimoji">今日の一文字占い</button>
+</div>
+<button type="button" class="sound" id="soundBtn" aria-pressed="true">音楽：ON</button>
+<div class="stage" id="stage" aria-live="polite"></div>
+
+<script>
+"use strict";
+const stage=document.getElementById('stage');
+let soundOn=true, audioCtx=null;
+document.getElementById('soundBtn').addEventListener('click',e=>{
+  soundOn=!soundOn;
+  e.currentTarget.textContent='音楽：'+(soundOn?'ON':'OFF');
+  e.currentTarget.setAttribute('aria-pressed',String(soundOn));
+});
+function tone(freq,delay=0,dur=.5,vol=.12){
+  if(!soundOn)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=audioCtx.currentTime+delay, o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type='triangle'; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t+dur);
+  }catch(e){}
+}
+const SCALE=[523.25,587.33,659.25,783.99,880,1046.5];
+function melody(good){
+  const notes=good?[0,2,4,5,4,5]:[3,2,1,0];
+  notes.forEach((n,i)=>tone(SCALE[n]*(good?1:.75),i*.18,.7,.1));
+}
+const FORTUNES=[
+ {name:'大吉',good:true,lines:['今日は追い風です。思い切って一歩踏み出してみましょう。','笑顔で声をかけると、良いご縁が広がりそうです。','やりたかったことを始めるのに、ぴったりの日です。']},
+ {name:'中吉',good:true,lines:['穏やかに進めると、うれしい知らせが届きそうです。','身近な人への感謝を伝えると、運気が上がります。','小さな工夫が、大きな実りにつながる日です。']},
+ {name:'末吉',good:true,lines:['ゆっくりでも確実に。今日の積み重ねが力になります。','無理をせず、自分のペースを大切にしましょう。','午後から少しずつ、良い流れが来そうです。']},
+ {name:'凶',good:false,lines:['急がば回れ。今日は確認を丁寧にすると安心です。','疲れをためないよう、早めの休憩を心がけましょう。','言葉を選んで伝えると、誤解を避けられます。']},
+ {name:'大凶',good:false,lines:['今日は守りの日。無理をせず、静かに整えましょう。','焦らず待てば、明日はきっと流れが変わります。','大事な決断は一晩置いて、落ち着いて考えましょう。']}
+];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function showFortune(f){
+  melody(f.good);
+  stage.innerHTML='<div class="fortune'+(f.good?'':' bad')+'">'+f.name+'</div>'+
+    '<p class="line">'+(f.good?'お勧めの一言：':'アドバイスの一言：')+pick(f.lines)+'</p>'+
+    '<button type="button" class="again" onclick="resetStage()">ほかの占いを選ぶ</button>';
+}
+function resetStage(){stage.innerHTML='';}
+window.resetStage=resetStage;
+
+/* トランプ占い */
+function trump(){
+  stage.innerHTML='<p class="status">カードを1枚選んでください</p><div class="cards">'+
+    [0,1,2].map(i=>'<button type="button" class="card" data-i="'+i+'" aria-label="カード'+(i+1)+'">？</button>').join('')+'</div>';
+  stage.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{
+    const suits=['♠','♥','♦','♣'], nums=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+    c.textContent=pick(suits)+pick(nums); c.classList.add('open');
+    tone(880,0,.4,.1);
+    setTimeout(()=>showFortune(pick(FORTUNES)),700);
+  }));
+}
+
+/* あみだくじ */
+function amida(){
+  // 横棒: A-B間3本、B-C間3本（高さはランダム、重ならない）
+  const rows=[70,120,170,220,270,320];
+  const shuffled=[...rows].sort(()=>Math.random()-.5);
+  const left=shuffled.slice(0,3).sort((a,b)=>a-b);
+  const right=shuffled.slice(3,6).sort((a,b)=>a-b);
+  const X=[60,170,280], TOP=40, BOT=370;
+  let rungs='';
+  left.forEach(y=>rungs+='<line x1="'+X[0]+'" y1="'+y+'" x2="'+X[1]+'" y2="'+y+'" stroke="#1d3a6e" stroke-width="3"/>');
+  right.forEach(y=>rungs+='<line x1="'+X[1]+'" y1="'+y+'" x2="'+X[2]+'" y2="'+y+'" stroke="#1d3a6e" stroke-width="3"/>');
+  stage.innerHTML='<p class="status" id="amidaStatus">A・B・Cのどれかを選んでください</p>'+
+   '<svg viewBox="0 0 340 410" role="img" aria-label="あみだくじ">'+
+   X.map((x,i)=>'<text x="'+x+'" y="28" text-anchor="middle" class="abc" fill="#1d3a6e">'+'ABC'[i]+'</text>').join('')+
+   X.map(x=>'<line x1="'+x+'" y1="'+TOP+'" x2="'+x+'" y2="'+BOT+'" stroke="#1d3a6e" stroke-width="3"/>').join('')+
+   rungs+
+   '<polyline id="thread" fill="none" stroke-width="5" stroke-linecap="round" points=""/>'+
+   X.map((x,i)=>'<circle cx="'+x+'" cy="'+TOP+'" r="20" fill="transparent" data-start="'+i+'" style="cursor:pointer"><title>'+'ABC'[i]+'</title></circle>').join('')+
+   '</svg>';
+  const colors=['#c0392b','#1e8449','#7d3c98'];
+  stage.querySelectorAll('[data-start]').forEach(c=>c.addEventListener('click',()=>{
+    const start=+c.dataset.start;
+    // 経路を計算
+    const events=[...left.map(y=>({y,from:0})),...right.map(y=>({y,from:1}))].sort((a,b)=>a.y-b.y);
+    let col=start; const pts=[[X[col],TOP]];
+    events.forEach(ev=>{
+      if(col===ev.from){pts.push([X[col],ev.y]);col=ev.from+1;pts.push([X[col],ev.y]);}
+      else if(col===ev.from+1){pts.push([X[col],ev.y]);col=ev.from;pts.push([X[col],ev.y]);}
+    });
+    pts.push([X[col],BOT]);
+    const thread=document.getElementById('thread');
+    thread.setAttribute('stroke',colors[start]);
+    const status=document.getElementById('amidaStatus');
+    const msgs=['ゆっくり…ゆっくり…','まだまだ…じらします…','横棒を渡ります…','もう少し…','まだ着きません…'];
+    // 全長を計算し、10秒かけて少しずつ描く（ためらい区間つき）
+    const segs=[];let total=0;
+    for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);segs.push(d);total+=d;}
+    const DUR=10000, t0=performance.now(); let lastMsg=-1;
+    function ease(p){ // 途中でためらう
+      const keys=[[0,0],[.2,.16],[.35,.19],[.55,.48],[.7,.52],[.88,.86],[.96,.885],[1,1]];
+      for(let i=1;i<keys.length;i++){if(p<=keys[i][0]){const[a,b]=keys[i-1],[c,d]=keys[i];return b+(d-b)*(p-a)/(c-a);}}
+      return 1;
+    }
+    function frame(now){
+      const p=Math.min(1,(now-t0)/DUR), dist=ease(p)*total;
+      let acc=0;const drawn=[pts[0]];
+      for(let i=0;i<segs.length;i++){
+        if(acc+segs[i]<=dist){drawn.push(pts[i+1]);acc+=segs[i];}
+        else{const r=(dist-acc)/segs[i];drawn.push([pts[i][0]+(pts[i+1][0]-pts[i][0])*r,pts[i][1]+(pts[i+1][1]-pts[i][1])*r]);break;}
+      }
+      thread.setAttribute('points',drawn.map(q=>q.join(',')).join(' '));
+      const mi=Math.min(msgs.length-1,Math.floor(p*msgs.length));
+      if(mi!==lastMsg){lastMsg=mi;status.textContent=msgs[mi];tone(SCALE[mi%SCALE.length],0,.5,.07);}
+      if(p<1)requestAnimationFrame(frame);
+      else{status.textContent='到着しました！';setTimeout(()=>showFortune(pick(FORTUNES)),900);}
+    }
+    requestAnimationFrame(frame);
+  },{once:true}));
+}
+
+/* 今日の一文字占い */
+const ICHIMOJI={
+ '大吉':[{k:'笑',r:'えみ',m:'笑顔の声かけ',line:'笑顔で声をかけると、良いご縁が広がりそうです。'},{k:'光',r:'ひかり',m:'明るい一歩',line:'明るい気持ちで一歩踏み出すと、道が開けます。'},{k:'結',r:'むすぶ',m:'ご縁を結ぶ',line:'人とのご縁を大切にすると、実りが増えます。'}],
+ '中吉':[{k:'和',r:'なごみ',m:'穏やかな心',line:'穏やかに進めると、うれしい知らせが届きそうです。'},{k:'芽',r:'め',m:'小さな芽生え',line:'小さな工夫が、大きな実りにつながる日です。'},{k:'謝',r:'かんしゃ',m:'感謝を伝える',line:'身近な人への感謝を伝えると、運気が上がります。'}],
+ '末吉':[{k:'歩',r:'あゆみ',m:'一歩ずつ進む',line:'ゆっくりでも確実に。今日の積み重ねが力になります。'},{k:'空',r:'そら',m:'空を見上げる',line:'無理をせず、自分のペースを大切にしましょう。'},{k:'灯',r:'あかり',m:'小さな灯り',line:'午後から少しずつ、良い流れが来そうです。'}],
+ '凶':[{k:'確',r:'たしかめる',m:'丁寧な確認',line:'急がば回れ。今日は確認を丁寧にすると安心です。'},{k:'休',r:'やすむ',m:'早めの休憩',line:'疲れをためないよう、早めの休憩を心がけましょう。'},{k:'静',r:'しずか',m:'落ち着いた言葉',line:'言葉を選んで伝えると、誤解を避けられます。'}],
+ '大凶':[{k:'待',r:'まつ',m:'焦らず待つ',line:'焦らず待てば、明日はきっと流れが変わります。'},{k:'守',r:'まもる',m:'守りの日',line:'今日は守りの日。無理をせず、静かに整えましょう。'},{k:'整',r:'ととのえる',m:'心を整える',line:'大事な決断は一晩置いて、落ち着いて考えましょう。'}]
+};
+function ichimoji(){
+  const f=pick(FORTUNES), item=pick(ICHIMOJI[f.name]);
+  melody(f.good);
+  stage.innerHTML='<div class="fortune'+(f.good?'':' bad')+'">'+f.name+'</div>'+
+    '<p class="line">'+(f.good?'お勧めの一言：':'アドバイスの一言：')+item.line+'</p>'+
+    '<div class="kanji">'+item.k+'<span class="seal">舞</span></div>'+
+    '<p class="reading">読み：'+item.r+'　意味：'+item.m+'</p>'+
+    '<button type="button" class="again" onclick="resetStage()">ほかの占いを選ぶ</button>';
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  tone(659.25,0,.4,.08);
+  ({trump,amida,ichimoji})[b.dataset.mode]();
+}));
+</script>
+</body>
+</html>
