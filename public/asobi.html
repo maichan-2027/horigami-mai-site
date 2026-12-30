@@ -26,14 +26,15 @@ const Q1=[
 {q:'神戸ワイナリー・農業公園が「こうべアグリパーク」に名称変更したのは？',a:['2025年4月12日','2024年12月1日','2025年1月1日'],c:0,x:'2025年4月12日から、こうべアグリパークになりました。'},
 {q:'西区誕生当初の人口はおよそ何人？',a:['約9万4千人','約6万1千人','約15万人'],c:0,x:'分区当初の人口は約9万4千人でした。'}];
 const Q2=[
-{k:'鑑',q:'「鑑みる」の読み方は？',a:['かんがみる','かがみる','かんみる'],c:0,x:'「鑑みる」は「かんがみる」と読みます。'},
-{k:'慮',q:'「慮る」の読み方は？',a:['おもんぱかる','おもいはかる','りょる'],c:0,x:'「慮る」は「おもんぱかる」と読みます。'},
-{k:'遡',q:'「遡る」の読み方は？',a:['さかのぼる','そる','もどる'],c:0,x:'「遡る」は「さかのぼる」と読みます。'},
-{k:'憚',q:'「憚る」の読み方は？',a:['はばかる','たんる','おそれる'],c:0,x:'「憚る」は「はばかる」と読みます。'},
-{k:'拗',q:'「拗れる」の読み方は？',a:['こじれる','すねる','よじれる'],c:0,x:'「拗れる」は「こじれる」と読みます。'},
-{k:'捩',q:'「捩る」の読み方は？',a:['よじる','ねじる','もじる'],c:0,x:'「捩る」は「よじる」と読みます。'},
-{k:'嘯',q:'「嘯く」の読み方は？',a:['うそぶく','ほえる','ささやく'],c:0,x:'「嘯く」は「うそぶく」と読みます。'},
-{k:'佇',q:'「佇む」の読み方は？',a:['たたずむ','ただむ','たちどまる'],c:0,x:'「佇む」は「たたずむ」と読みます。'}];
+{k:'躊',q:'「躊躇う」の読み方は？',a:['ためらう','ちゅうちょ','まよう'],c:0,x:'「躊躇う」は「ためらう」と読みます。'},
+{k:'贔',q:'「贔屓」の読み方は？',a:['ひいき','びいき','ひき'],c:0,x:'「贔屓」は「ひいき」と読みます。'},
+{k:'颯',q:'「颯爽」の読み方は？',a:['さっそう','はやそう','そうそう'],c:0,x:'「颯爽」は「さっそう」と読みます。'},
+{k:'彷',q:'「彷徨う」の読み方は？',a:['さまよう','ほうこう','まよう'],c:0,x:'「彷徨う」は「さまよう」と読みます。'},
+{k:'憂',q:'「憂鬱」の読み方は？',a:['ゆううつ','ゆうつ','ううつ'],c:0,x:'「憂鬱」は「ゆううつ」と読みます。'},
+{k:'曖',q:'「曖昧」の読み方は？',a:['あいまい','あいみ','えいまい'],c:0,x:'「曖昧」は「あいまい」と読みます。'},
+{k:'薔',q:'「薔薇」の読み方は？',a:['ばら','しょうび','そうび'],c:0,x:'「薔薇」は「ばら」と読みます。'},
+{k:'麒',q:'「麒麟」の読み方は？',a:['きりん','ぎりん','きり'],c:0,x:'「麒麟」は「きりん」と読みます。'}];
+function buzzer(){if(!soundOn)return;try{const c=new(window.AudioContext||window.webkitAudioContext)();[0,.28].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=140;g.gain.setValueAtTime(.18,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+.22);o.connect(g).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+.22)})}catch(e){}}
 function cracker(){if(!soundOn)return;try{const c=new(window.AudioContext||window.webkitAudioContext)();for(let i=0;i<3;i++){const b=c.createBuffer(1,c.sampleRate*.25,c.sampleRate),d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);const src=c.createBufferSource();src.buffer=b;const g=c.createGain();g.gain.value=.5;src.connect(g).connect(c.destination);src.start(c.currentTime+i*.18)}}catch(e){}}
 function confetti(){const colors=['#F8BC00','#ff5a76','#4fc3f7','#81c784','#ba68c8'];for(let i=0;i<80;i++){const d=document.createElement('div');d.textContent='●';d.style.cssText='position:fixed;top:-20px;left:'+Math.random()*100+'vw;color:'+colors[i%5]+';font-size:'+(10+Math.random()*14)+'px;z-index:99;transition:all '+(1.5+Math.random())+'s ease-in;pointer-events:none';document.body.appendChild(d);requestAnimationFrame(()=>{d.style.top='105vh';d.style.transform='rotate(720deg)'});setTimeout(()=>d.remove(),3000)}}
 function run(id,title,qs,label){
@@ -44,7 +45,7 @@ function run(id,title,qs,label){
    document.getElementById(id+'r').onclick=()=>{i=0;score=0;show()};if(p===100){cracker();confetti()}else tone(880);return}
   const q=qs[i];
   el.innerHTML='<h3>'+title+'（'+(i+1)+'／'+qs.length+'）</h3>'+(q.k?'<div class="kanji">'+q.k+'</div>':'')+'<p>'+q.q+'</p>'+q.a.map((a,j)=>({a,j})).sort((x,y)=>((x.j+i)%3)-((y.j+i)%3)).map(o=>'<button data-j="'+o.j+'">'+o.a+'</button>').join('')+'<p id="'+id+'x"></p>';
-  el.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===q.c;if(ok)score++;tone(ok?1046:392);
+  el.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===q.c;if(ok)score++;if(ok)tone(1046);else buzzer();
    document.getElementById(id+'x').innerHTML=(ok?'正解！':'おしい！')+' '+q.x+'<button id="'+id+'n">次へ</button>';
    el.querySelectorAll('button[data-j]').forEach(x=>x.disabled=true);
    document.getElementById(id+'n').onclick=()=>{i++;show()}});
