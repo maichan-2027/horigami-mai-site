@@ -17,29 +17,31 @@ let soundOn=true;
 document.getElementById('sound').onclick=e=>{soundOn=!soundOn;e.target.textContent='音：'+(soundOn?'ON':'OFF')};
 function tone(f){if(!soundOn)return;try{const c=new(window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.6)}catch(e){}}
 const Q1=[
-{q:'神戸市西区が誕生したのは何年？',a:['1982年','1972年','1993年'],c:0,x:'西区は1982年、垂水区から分かれて誕生しました。'},
-{q:'西区は、もともとどの区の一部でしたか？',a:['垂水区','須磨区','長田区'],c:0,x:'西区は垂水区から分区して生まれました。'},
-{q:'太山寺が創建されたと伝わるのは何年？',a:['716年','1300年','1984年'],c:0,x:'太山寺は716年創建と伝わります。'},
-{q:'太山寺の国宝・本堂が建てられたのはいつ頃？',a:['1300年頃','716年頃','1600年頃'],c:0,x:'現在の本堂は1300年頃の建立とみられています。'},
-{q:'西神中央駅が開業したのは何年？',a:['1987年','1982年','1993年'],c:0,x:'学園都市駅〜西神中央駅は1987年に開業しました。'},
-{q:'農業公園「神戸ワイン城」が開園したのは何年？',a:['1984年','1979年','2000年'],c:0,x:'神戸ワイン城は1984年に開園しました。'},
-{q:'「櫨谷町」の読み方は？',a:['はせたにちょう','はぜたにちょう','ろくたにちょう'],c:0,x:'櫨谷町は「はせたにちょう」と読みます。'},
-{q:'「押部谷町」の読み方は？',a:['おしべだにちょう','おしぶたにちょう','おうべだにちょう'],c:0,x:'押部谷町は「おしべだにちょう」と読みます。'}];
+{q:'西区の前身である明石郡の7町村に含まれないのは？',a:['垂水町','伊川谷村','櫨谷村'],c:0,x:'7町村は伊川谷・櫨谷・押部谷・玉津・平野・神出・岩岡です。'},
+{q:'西神ニュータウンの造成工事が始まったのは何年？',a:['1972年','1982年','1965年'],c:0,x:'造成工事は1972年11月に始まりました。'},
+{q:'西神ニュータウンへの入居が始まったのは何年？',a:['1982年','1972年','1987年'],c:0,x:'入居開始は1982年3月です。'},
+{q:'太山寺の山号は？',a:['三身山','太山','薬師山'],c:0,x:'太山寺の山号は三身山（さんしんざん）です。'},
+{q:'太山寺の本尊は？',a:['薬師如来','阿弥陀如来','十一面観音'],c:0,x:'本尊は薬師如来です。十一面観音は札所本尊です。'},
+{q:'学園都市駅〜西神中央駅が開業した年月日は？',a:['1987年3月18日','1987年4月1日','1985年3月18日'],c:0,x:'開業は1987年3月18日です。'},
+{q:'神戸ワイナリー・農業公園が「こうべアグリパーク」に名称変更したのは？',a:['2025年4月12日','2024年12月1日','2025年1月1日'],c:0,x:'2025年4月12日から、こうべアグリパークになりました。'},
+{q:'西区誕生当初の人口はおよそ何人？',a:['約9万4千人','約6万1千人','約15万人'],c:0,x:'分区当初の人口は約9万4千人でした。'}];
 const Q2=[
-{k:'馨',q:'「馨」の読み方は？',a:['かおる','かおり','けい'],c:0,x:'「馨」は「かおる」と読み、よい香りが広がる意味です。'},
-{k:'凛',q:'「凛」の読み方は？',a:['りん','れい','らん'],c:0,x:'「凛」は「りん」と読み、きりっとした様子を表します。'},
-{k:'遙',q:'「遙か」の読み方は？',a:['はるか','ようか','とおか'],c:0,x:'「遙か」は「はるか」と読みます。'},
-{k:'耀',q:'「耀く」の読み方は？',a:['かがやく','ひかる','てらす'],c:0,x:'「耀く」は「かがやく」と読みます。'},
-{k:'雫',q:'「雫」の読み方は？',a:['しずく','つゆ','あめ'],c:0,x:'「雫」は「しずく」と読みます。'},
-{k:'澪',q:'「澪」の読み方は？',a:['みお','れい','しお'],c:0,x:'「澪」は「みお」と読み、水路や船の通り道を表します。'},
-{k:'紬',q:'「紬」の読み方は？',a:['つむぎ','つむぐ','いと'],c:0,x:'「紬」は「つむぎ」と読み、絹織物の一種です。'},
-{k:'栞',q:'「栞」の読み方は？',a:['しおり','かん','はし'],c:0,x:'「栞」は「しおり」と読みます。'}];
+{k:'鑑',q:'「鑑みる」の読み方は？',a:['かんがみる','かがみる','かんみる'],c:0,x:'「鑑みる」は「かんがみる」と読みます。'},
+{k:'慮',q:'「慮る」の読み方は？',a:['おもんぱかる','おもいはかる','りょる'],c:0,x:'「慮る」は「おもんぱかる」と読みます。'},
+{k:'遡',q:'「遡る」の読み方は？',a:['さかのぼる','そる','もどる'],c:0,x:'「遡る」は「さかのぼる」と読みます。'},
+{k:'憚',q:'「憚る」の読み方は？',a:['はばかる','たんる','おそれる'],c:0,x:'「憚る」は「はばかる」と読みます。'},
+{k:'拗',q:'「拗れる」の読み方は？',a:['こじれる','すねる','よじれる'],c:0,x:'「拗れる」は「こじれる」と読みます。'},
+{k:'捩',q:'「捩る」の読み方は？',a:['よじる','ねじる','もじる'],c:0,x:'「捩る」は「よじる」と読みます。'},
+{k:'嘯',q:'「嘯く」の読み方は？',a:['うそぶく','ほえる','ささやく'],c:0,x:'「嘯く」は「うそぶく」と読みます。'},
+{k:'佇',q:'「佇む」の読み方は？',a:['たたずむ','ただむ','たちどまる'],c:0,x:'「佇む」は「たたずむ」と読みます。'}];
+function cracker(){if(!soundOn)return;try{const c=new(window.AudioContext||window.webkitAudioContext)();for(let i=0;i<3;i++){const b=c.createBuffer(1,c.sampleRate*.25,c.sampleRate),d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length);const src=c.createBufferSource();src.buffer=b;const g=c.createGain();g.gain.value=.5;src.connect(g).connect(c.destination);src.start(c.currentTime+i*.18)}}catch(e){}}
+function confetti(){const colors=['#F8BC00','#ff5a76','#4fc3f7','#81c784','#ba68c8'];for(let i=0;i<80;i++){const d=document.createElement('div');d.textContent='●';d.style.cssText='position:fixed;top:-20px;left:'+Math.random()*100+'vw;color:'+colors[i%5]+';font-size:'+(10+Math.random()*14)+'px;z-index:99;transition:all '+(1.5+Math.random())+'s ease-in;pointer-events:none';document.body.appendChild(d);requestAnimationFrame(()=>{d.style.top='105vh';d.style.transform='rotate(720deg)'});setTimeout(()=>d.remove(),3000)}}
 function run(id,title,qs,label){
  const el=document.getElementById(id);let i=0,score=0;
  function show(){
   if(i>=qs.length){const p=Math.round(score/qs.length*100);const titles=label==='西区通度'?['西区マイスター','西区ものしり','西区ファン','西区たんけん隊']:['書道マイスター','筆の達人','筆の友','筆はじめ'];const t=p===100?titles[0]:p>=75?titles[1]:p>=50?titles[2]:titles[3];
-   el.innerHTML='<h3>'+title+'</h3><p>'+label+' '+p+'％</p><p style="font-size:26px;color:#F8BC00">'+t+'</p><button id="'+id+'r">もう一度遊ぶ</button>';
-   document.getElementById(id+'r').onclick=()=>{i=0;score=0;show()};tone(880);return}
+   el.innerHTML='<h3>'+title+'</h3>'+(p===100?'<div style="font-size:54px">🎉🎊🎉</div><p style="font-size:22px;color:#F8BC00">全問正解！おめでとうございます！</p>':'')+'<p>'+label+' '+p+'％</p><p style="font-size:26px;color:#F8BC00">'+t+'</p><button id="'+id+'r">もう一度遊ぶ</button>';
+   document.getElementById(id+'r').onclick=()=>{i=0;score=0;show()};if(p===100){cracker();confetti()}else tone(880);return}
   const q=qs[i];
   el.innerHTML='<h3>'+title+'（'+(i+1)+'／'+qs.length+'）</h3>'+(q.k?'<div class="kanji">'+q.k+'</div>':'')+'<p>'+q.q+'</p>'+q.a.map((a,j)=>({a,j})).sort((x,y)=>((x.j+i)%3)-((y.j+i)%3)).map(o=>'<button data-j="'+o.j+'">'+o.a+'</button>').join('')+'<p id="'+id+'x"></p>';
   el.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===q.c;if(ok)score++;tone(ok?1046:392);
