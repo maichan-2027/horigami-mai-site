@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遊びコーナー</title>
+<style>
+body{margin:0;background:#111;color:#fff;font-family:sans-serif;text-align:center;padding:20px}
+h2{color:#F8BC00}.card{background:#1d3a6e;border-radius:16px;padding:20px;margin:20px auto;max-width:560px}
+button{display:block;width:100%;margin:8px 0;padding:14px;border:0;border-radius:12px;font-size:17px;background:#fff;color:#1d3a6e;cursor:pointer}
+button:hover{background:#F8BC00}.kanji{font-size:90px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+#sound{width:auto;margin:0 auto;padding:8px 18px}
+</style></head><body>
+<h2>遊びコーナー</h2>
+<button id="sound">音：ON</button>
+<div class="card" id="quiz1"></div>
+<div class="card" id="quiz2"></div>
+<script>
+let soundOn=true;
+document.getElementById('sound').onclick=e=>{soundOn=!soundOn;e.target.textContent='音：'+(soundOn?'ON':'OFF')};
+function tone(f){if(!soundOn)return;try{const c=new(window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.6)}catch(e){}}
+const Q1=[
+{q:'神戸市西区が誕生したのは何年？',a:['1982年','1972年','1993年'],c:0,x:'西区は1982年、垂水区から分かれて誕生しました。'},
+{q:'西区は、もともとどの区の一部でしたか？',a:['垂水区','須磨区','長田区'],c:0,x:'西区は垂水区から分区して生まれました。'},
+{q:'太山寺が創建されたと伝わるのは何年？',a:['716年','1300年','1984年'],c:0,x:'太山寺は716年創建と伝わります。'},
+{q:'太山寺の国宝・本堂が建てられたのはいつ頃？',a:['1300年頃','716年頃','1600年頃'],c:0,x:'現在の本堂は1300年頃の建立とみられています。'},
+{q:'西神中央駅が開業したのは何年？',a:['1987年','1982年','1993年'],c:0,x:'学園都市駅〜西神中央駅は1987年に開業しました。'},
+{q:'農業公園「神戸ワイン城」が開園したのは何年？',a:['1984年','1979年','2000年'],c:0,x:'神戸ワイン城は1984年に開園しました。'},
+{q:'「櫨谷町」の読み方は？',a:['はせたにちょう','はぜたにちょう','ろくたにちょう'],c:0,x:'櫨谷町は「はせたにちょう」と読みます。'},
+{q:'「押部谷町」の読み方は？',a:['おしべだにちょう','おしぶたにちょう','おうべだにちょう'],c:0,x:'押部谷町は「おしべだにちょう」と読みます。'}];
+const Q2=[
+{k:'馨',q:'「馨」の読み方は？',a:['かおる','かおり','けい'],c:0,x:'「馨」は「かおる」と読み、よい香りが広がる意味です。'},
+{k:'凛',q:'「凛」の読み方は？',a:['りん','れい','らん'],c:0,x:'「凛」は「りん」と読み、きりっとした様子を表します。'},
+{k:'遙',q:'「遙か」の読み方は？',a:['はるか','ようか','とおか'],c:0,x:'「遙か」は「はるか」と読みます。'},
+{k:'耀',q:'「耀く」の読み方は？',a:['かがやく','ひかる','てらす'],c:0,x:'「耀く」は「かがやく」と読みます。'},
+{k:'雫',q:'「雫」の読み方は？',a:['しずく','つゆ','あめ'],c:0,x:'「雫」は「しずく」と読みます。'},
+{k:'澪',q:'「澪」の読み方は？',a:['みお','れい','しお'],c:0,x:'「澪」は「みお」と読み、水路や船の通り道を表します。'},
+{k:'紬',q:'「紬」の読み方は？',a:['つむぎ','つむぐ','いと'],c:0,x:'「紬」は「つむぎ」と読み、絹織物の一種です。'},
+{k:'栞',q:'「栞」の読み方は？',a:['しおり','かん','はし'],c:0,x:'「栞」は「しおり」と読みます。'}];
+function run(id,title,qs,label){
+ const el=document.getElementById(id);let i=0,score=0;
+ function show(){
+  if(i>=qs.length){const p=Math.round(score/qs.length*100);const titles=label==='西区通度'?['西区マイスター','西区ものしり','西区ファン','西区たんけん隊']:['書道マイスター','筆の達人','筆の友','筆はじめ'];const t=p===100?titles[0]:p>=75?titles[1]:p>=50?titles[2]:titles[3];
+   el.innerHTML='<h3>'+title+'</h3><p>'+label+' '+p+'％</p><p style="font-size:26px;color:#F8BC00">'+t+'</p><button id="'+id+'r">もう一度遊ぶ</button>';
+   document.getElementById(id+'r').onclick=()=>{i=0;score=0;show()};tone(880);return}
+  const q=qs[i];
+  el.innerHTML='<h3>'+title+'（'+(i+1)+'／'+qs.length+'）</h3>'+(q.k?'<div class="kanji">'+q.k+'</div>':'')+'<p>'+q.q+'</p>'+q.a.map((a,j)=>({a,j})).sort((x,y)=>((x.j+i)%3)-((y.j+i)%3)).map(o=>'<button data-j="'+o.j+'">'+o.a+'</button>').join('')+'<p id="'+id+'x"></p>';
+  el.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===q.c;if(ok)score++;tone(ok?1046:392);
+   document.getElementById(id+'x').innerHTML=(ok?'正解！':'おしい！')+' '+q.x+'<button id="'+id+'n">次へ</button>';
+   el.querySelectorAll('button[data-j]').forEach(x=>x.disabled=true);
+   document.getElementById(id+'n').onclick=()=>{i++;show()}});
+ }
+ show();
+}
+run('quiz1','神戸市西区クイズ',Q1,'西区通度');
+run('quiz2','書道の一文字クイズ',Q2,'書道通度');
+</script></body></html>
