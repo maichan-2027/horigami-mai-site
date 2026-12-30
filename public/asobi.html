@@ -28,7 +28,7 @@ function run(id,title,qs,label){
  const el=document.getElementById(id);let i=0,score=0;
  function show(){
   if(i>=qs.length){const p=Math.round(score/qs.length*100);const titles=label==='西区通度'?['西区マイスター','西区ものしり','西区ファン','西区たんけん隊']:['書道マイスター','筆の達人','筆の友','筆はじめ'];const t=p===100?titles[0]:p>=75?titles[1]:p>=50?titles[2]:titles[3];
-   el.innerHTML='<h3>'+title+'</h3>'+(p===100?'<div style="font-size:54px">🎉🎊🎉</div><p style="font-size:22px;color:#F8BC00">全問正解！おめでとうございます！</p>':'')+'<p>'+label+' '+p+'％</p><p style="font-size:26px;color:#F8BC00">'+t+'</p><button id="'+id+'r">もう一度遊ぶ</button>';
+   const PH=el.id==='g1'?['西区のことを本当によくご存じですね！','かなり詳しいですね。次は全問正解を目指しましょう！','なかなかの知識です。もう一度挑戦してみましょう！','これから西区のことを一緒に知っていきましょう！','伸びしろしかありません。次回に期待です！']:['筆の道を本当によくご存じですね！','かなり漢字に詳しいですね。次は全問正解を目指しましょう！','なかなかの漢字力です。もう一度挑戦してみましょう！','まだまだ勉強不足ですね。もう少し頑張りましょう！','まずは一文字ずつ、ゆっくり覚えていきましょう！'];const phrase=score===0?PH[4]:p===100?PH[0]:p>=75?PH[1]:p>=50?PH[2]:PH[3];el.innerHTML='<h3>'+title+'　<span style="font-size:16px;color:#F8BC00">'+phrase+'</span></h3>'+(p===100?'<div style="font-size:54px">🎉🎊🎉</div><p style="font-size:22px;color:#F8BC00">全問正解！おめでとうございます！</p>':'')+'<p>'+label+' '+p+'％</p><p style="font-size:26px;color:#F8BC00">'+t+'</p><button id="'+id+'r">もう一度遊ぶ</button>';
    document.getElementById(id+'r').onclick=()=>{i=0;score=0;show()};if(p===100){cracker();confetti()}else tone(880);return}
   const q=qs[i];
   el.innerHTML='<h3>'+title+'（'+(i+1)+'／'+qs.length+'）</h3>'+(q.k?'<div class="kanji">'+q.k+'</div>':'')+'<p>'+q.q+'</p>'+q.a.map((a,j)=>({a,j})).sort((x,y)=>((x.j+i)%3)-((y.j+i)%3)).map(o=>'<button data-j="'+o.j+'">'+o.a+'</button>').join('')+'<p id="'+id+'x"></p>';
