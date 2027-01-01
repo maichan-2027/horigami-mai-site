@@ -1513,5 +1513,90 @@ const year = new Date().getFullYear();
 			});
 		</script>
 		<EmDashBodyEnd page={pageCtx} />
+		<script is:inline>
+			// 後援会フォーム: ご協力いただける項目（チェックまたは「上記以外」入力）を必須にする
+			(function () {
+				if (window.location.pathname.replace(/\/+$/, '') !== '/pages/kouenkai') return;
+				var checkboxLabels = [
+					'街頭活動に参加しチラシを配布できる',
+					'チラシのポスティングができる',
+					'その他（街宣車の運転や、ポスター貼り等）'
+				];
+				var otherLabel = '上記以外でご協力いただけること';
+				function normalize(text) {
+					return (text || '').replace(/\s+/g, '').replace(/\*$/, '');
+				}
+				function labelElement(el) {
+					if (el.id) {
+						var labels = document.querySelectorAll('label');
+						for (var i = 0; i < labels.length; i++) {
+							if (labels[i].htmlFor === el.id) return labels[i];
+						}
+					}
+					return el.closest ? el.closest('label') : null;
+				}
+				function labelText(el) {
+					var label = labelElement(el);
+					return normalize(el.getAttribute('aria-label') || (label ? label.textContent : ''));
+				}
+				function init() {
+					var checkboxes = Array.prototype.filter.call(
+						document.querySelectorAll('input[type="checkbox"]'),
+						function (el) { return checkboxLabels.indexOf(labelText(el)) !== -1; }
+					);
+					var other = null;
+					var fields = document.querySelectorAll('input, textarea');
+					for (var i = 0; i < fields.length; i++) {
+						if (fields[i].type !== 'checkbox' && labelText(fields[i]) === normalize(otherLabel)) {
+							other = fields[i];
+							break;
+						}
+					}
+					var anchor = other || checkboxes[0];
+					if (!anchor) return false;
+					var form = anchor.closest ? anchor.closest('form') : null;
+					if (!form) return false;
+					if (!checkboxes.length) {
+						checkboxes = Array.prototype.slice.call(form.querySelectorAll('input[type="checkbox"]'));
+					}
+					if (!checkboxes.length || !other) return false;
+					if (form.dataset.kouenkaiCooperationValidation) return true;
+					form.dataset.kouenkaiCooperationValidation = 'true';
+					var error = document.createElement('p');
+					error.textContent = 'ご協力いただける項目に、チェックを入れて送信して下さい';
+					error.setAttribute('role', 'alert');
+					error.style.cssText = 'display:none;color:#c00;font-weight:700;margin:0.5rem 0;';
+					var group = checkboxes[0].closest ? checkboxes[0].closest('fieldset') : null;
+					var lastLabel = labelElement(checkboxes[checkboxes.length - 1]);
+					var insertAfter = group || lastLabel || checkboxes[checkboxes.length - 1];
+					insertAfter.parentNode.insertBefore(error, insertAfter.nextSibling);
+					function isValid() {
+						return checkboxes.some(function (el) { return el.checked; }) || other.value.trim() !== '';
+					}
+					function clearError() {
+						if (isValid()) error.style.display = 'none';
+					}
+					checkboxes.forEach(function (el) { el.addEventListener('change', clearError); });
+					other.addEventListener('input', clearError);
+					other.addEventListener('change', clearError);
+					// 必須項目（お名前・ご住所・お電話番号）の標準検証を通った送信だけがここに届く
+					document.addEventListener('submit', function (event) {
+						if (event.target !== form || isValid()) return;
+						event.preventDefault();
+						event.stopPropagation();
+						error.style.display = 'block';
+						error.scrollIntoView({ block: 'center' });
+						checkboxes[0].focus();
+					}, true);
+					return true;
+				}
+				if (init()) return;
+				var attempts = 0;
+				var timer = window.setInterval(function () {
+					attempts += 1;
+					if (init() || attempts >= 40) window.clearInterval(timer);
+				}, 300);
+			})();
+		</script>
 	</body>
 </html>
